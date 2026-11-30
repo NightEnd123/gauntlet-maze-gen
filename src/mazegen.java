@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 
 public class mazegen {
     int[][] arr;
@@ -14,7 +15,7 @@ public class mazegen {
     }
     public void print(){
         for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr.length; j++) {
+            for (int j = 0; j < arr[0].length; j++) {
                 System.out.print(arr[i][j]);
             }
             System.out.println();
@@ -76,7 +77,8 @@ public class mazegen {
         }
     }
     public static void main(String[] args) {
-        mazegen a= new mazegen(40,70);
+        Scanner f=new Scanner(System.in);
+        mazegen a=new mazegen(23,31);
         a.generate();
         a.print();
     }
