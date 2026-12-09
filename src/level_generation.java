@@ -27,6 +27,16 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
                 if(arr[i][j]==1){
                     window.fillRect( j*tile,i*tile,tile,tile);
                 }
+                if(arr[i][j]==2){
+                    window.setColor(Color.RED);
+                    window.fillRect( j*tile,i*tile,tile,tile);
+                    window.setColor(Color.BLACK);
+                }
+                if(arr[i][j]==3){
+                    window.setColor(Color.BLUE);
+                    window.fillRect( j*tile,i*tile,tile,tile);
+                    window.setColor(Color.BLACK);
+                }
             }
         }
     }
