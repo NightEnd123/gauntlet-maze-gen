@@ -194,58 +194,51 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     }
 
     public void drawHUD(Graphics2D g) {
-
-        int x = getWidth() - 300;
-
-        // BLACK BACKGROUND
+        int x = getWidth() - 250;
         g.setColor(Color.BLACK);
         g.fillRect(x, 0, 300, getHeight());
-
-        // TITLE
         g.setColor(Color.BLUE);
         g.setFont(retroFont.deriveFont(17f));
-        g.drawString("GAUNTLET", x+20, 45);
+        g.drawString("GAUNTLET", x+30, 45);
 
-        // LEVEL
-        g.setColor(Color.WHITE);
-        g.setFont(retroFont.deriveFont(13f));
-        g.drawString("LEVEL", x+25, 105);
-        g.drawString("" + level, x+220, 105);
 
-        // DR. DOOM
+        g.setColor(Color.GRAY);
+        g.setFont(retroFont.deriveFont(20f));
+        g.drawString("LEVEL", x-20, 105);
+        g.drawString("" + level, x+190, 105);
+
+
         g.setColor(Color.GREEN);
-        g.setFont(retroFont.deriveFont(12f));
+        g.setFont(retroFont.deriveFont(15f));
         g.drawString("DR. DOOM", x+55, 175);
 
-        // SCORE AND HEALTH
         g.setFont(retroFont.deriveFont(10f));
-        g.drawString("SCORE", x+20, 220);
-        g.drawString("HEALTH", x+155, 220);
+        g.drawString("SCORE", x+20, 200);
+        g.drawString("HEALTH", x+155, 200);
 
         g.setFont(retroFont.deriveFont(12f));
-        g.drawString("" + score, x+20, 250);
-        g.drawString("" + p.getHealth(), x+155, 250);
+        g.drawString("" + score, x+60, 220);
+        g.drawString("" + p.getHealth(), x+170, 220);
 
-        // ENEMIES
         g.setColor(Color.RED);
         g.setFont(retroFont.deriveFont(12f));
         g.drawString("ENEMIES", x+65, 330);
-
-        g.setColor(Color.WHITE);
-        g.drawString("" + enemies.size(), x+130, 370);
-
-        // CONTROLS
-        g.setColor(Color.YELLOW);
-        g.drawString("CONTROLS", x+40, 450);
-
-        g.setColor(Color.WHITE);
-        g.setFont(retroFont.deriveFont(9f));
-
-        g.drawString("UP - MOVE", x+20, 490);
-        g.drawString("DOWN - MOVE", x+20, 520);
-        g.drawString("LEFT - MOVE", x+20, 550);
-        g.drawString("RIGHT - MOVE", x+155, 490);
-        g.drawString("SPACE - SHOOT", x+155, 520);
+//
+//        g.setColor(Color.WHITE);
+//        g.drawString("" + enemies.size(), x+130, 370);
+//
+//        // CONTROLS
+//        g.setColor(Color.YELLOW);
+//        g.drawString("CONTROLS", x+40, 450);
+//
+//        g.setColor(Color.WHITE);
+//        g.setFont(retroFont.deriveFont(9f));
+//
+//        g.drawString("UP - MOVE", x+20, 490);
+//        g.drawString("DOWN - MOVE", x+20, 520);
+//        g.drawString("LEFT - MOVE", x+20, 550);
+//        g.drawString("RIGHT - MOVE", x+155, 490);
+//        g.drawString("SPACE - SHOOT", x+155, 520);
     }
 
     public void keyPressed(KeyEvent e){
