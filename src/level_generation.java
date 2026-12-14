@@ -10,6 +10,7 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     int cd=0;
     mazegen gen;
     Player p;
+    ArrayList<Enemy> enemies;
     Brick exit;
     boolean[] dir=new boolean[5];
     int tile=25; // num of pixels(trying out 25, aishik we can change it later)
@@ -27,6 +28,21 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     }
     public void buildLevel(){
         arr=gen.generate();
+        enemies=new ArrayList<>();
+        for(int i=0;i<5;i++){
+            int r=0;
+            int c=0;
+            while(arr[r][c]!=0 || Math.abs(r-gen.startr)+Math.abs(c-gen.startc)<=8){
+                r=(int)(Math.random()*rows);
+                c=(int)(Math.random()*cols);
+            }
+            String t="grunt";
+            if(Math.random()<0.5){
+                t="ghost";
+            }
+            enemies.add(new Enemy(c*tile+2,r*tile+2,t));
+        }
+
         walls=new ArrayList<>();
         shots=new ArrayList<>();
         for(int i=0;i<rows;i++){
@@ -89,6 +105,28 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
                 }
             }
         }
+        for(int i=enemies.size()-1;i>=0;i--){
+            Enemy a=enemies.get(i);
+            a.move(p,walls);
+            if(a.intersects(p)){
+                p.setHealth(p.getHealth()-a.damage);
+                if(a.type.equals("ghost")){
+                    enemies.remove(i);
+                }
+            }
+        }
+        for(int i=enemies.size()-1;i>=0;i--){
+            for(int j=shots.size()-1;j>=0;j--){
+                if(enemies.get(i).intersects(shots.get(j))){
+                    shots.remove(j);
+                    enemies.get(i).health--;
+                    if(enemies.get(i).health<=0){
+                        enemies.remove(i);
+                        break;
+                    }
+                }
+            }
+        }
         window.setColor(Color.WHITE);
         window.fillRect( 0,0, 800, 600);
         window.setColor(Color.BLACK);
@@ -110,6 +148,9 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
             }
         }
         for(Shot a:shots){
+            a.paint(window);
+        }
+        for(Enemy a:enemies){
             a.paint(window);
         }
         p.paint(window);
