@@ -12,7 +12,7 @@ public class Enemy extends Brick {
     int tick=0;
 
     public Enemy(int x,int y, String typ){
-        super(x, y, 20,20);
+        super(x, y, 32,32);//changed the enemies to be bigger esp w/ the new floors and walls
         type=typ;
         if(type.equals("grunt")){
             speed=1;
