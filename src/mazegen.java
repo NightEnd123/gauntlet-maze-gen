@@ -9,7 +9,7 @@ public class mazegen {
     int startr;
     int startc;
     int exitr;
-    int exitc; 
+    int exitc;
     int rows;
     int cols;
     public mazegen(int r, int c){

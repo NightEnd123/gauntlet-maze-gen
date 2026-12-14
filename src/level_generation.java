@@ -2,6 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import javax.swing.*;
+import java.awt.Graphics2D;
 
 public class level_generation extends JPanel implements Runnable, KeyListener {
     int[][] arr;
@@ -15,6 +16,11 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     int tile=25; // num of pixels(trying out 25, aishik we can change it later)
     int rows=23; // screen is 800x600 so 600/25 -1 so its odd bc algo needs odd sizes
     int cols=31; // 800/25 -1
+    double zoom= 1.5;
+    int screenw = 800;
+    int screenh = 600;
+    int camx;
+    int camy;
     public level_generation(){
         setBackground(Color.WHITE);
 
@@ -91,9 +97,14 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
         }
         window.setColor(Color.WHITE);
         window.fillRect( 0,0, 800, 600);
+        camx = p.getX()+p.getW()/2-screenw/2;
+        camy = p.getY()+p.getH()/2-screenh/2;
+        Graphics2D g2 =(Graphics2D)window;
+        g2.scale(zoom,zoom);
+        g2.translate(-camx,-camy);
         window.setColor(Color.BLACK);
         for(Brick a:walls){
-            a.paint(window);
+            a.paint(g2);
         }
         for (int i = 0; i < arr.length; i++) {
             for (int j = 0; j < arr[0].length; j++) {
@@ -110,9 +121,9 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
             }
         }
         for(Shot a:shots){
-            a.paint(window);
+            a.paint(g2);
         }
-        p.paint(window);
+        p.paint(g2);
 
     }
     public void keyPressed(KeyEvent e){
