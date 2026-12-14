@@ -65,6 +65,11 @@ public class mazegen {
         }
     }
     public int[][] generate(){
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                arr[i][j]=0;
+            }
+        }
         for (int i = 0; i < arr.length; i++) {
             arr[i][0]=1;
             arr[i][arr[0].length-1]=1;

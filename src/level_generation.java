@@ -2,6 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import javax.swing.*;
+import java.io.File;
 
 public class level_generation extends JPanel implements Runnable, KeyListener {
     int[][] arr;
@@ -26,8 +27,20 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     Image torch=new ImageIcon("torch.png").getImage();//i lwk dunno how to put torches randomly... could you do that aidan pls
     Image stairs = new ImageIcon("stairs.png").getImage();
     Image start = new ImageIcon("feature_02.png").getImage();
+    Font retroFont;
+    int score = 0;
+    int level = 1;
     public level_generation(){
-        setBackground(Color.WHITE);
+        setBackground(Color.BLACK);
+
+        try {
+            retroFont = Font.createFont(
+                    Font.TRUETYPE_FONT,
+                    new File("PressStart2P-Regular.ttf")
+            );
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
 
         gen=new mazegen(rows,cols);
         buildLevel();
@@ -80,6 +93,7 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
             p.moveRight(walls);
         }
         if(p.intersects(exit)){
+            level++;
             buildLevel();
         }
         if(cd>0){
@@ -132,6 +146,7 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
                     enemies.get(i).health--;
                     if(enemies.get(i).health<=0){
                         enemies.remove(i);
+                        score+=100;
                         break;
                     }
                 }
@@ -140,8 +155,13 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
         Graphics2D g2=(Graphics2D)window;
         g2.setColor(new Color(10,10,10));
         g2.fillRect(0,0,getWidth(),getHeight());
-        camx=p.getX()+p.getW()/2-screenw/2;
-        camy=p.getY()+p.getH()/2-screenh/2;
+
+        Graphics2D hud = (Graphics2D) g2.create();
+        g2.clipRect(0,0,getWidth()-300,getHeight());
+        int gameWidth = getWidth() - 300;
+        int gameHeight = getHeight();
+        camx =p.getX()+p.getW()/2-(int)(gameWidth/(2*zoom));
+        camy= p.getY()+p.getH()/2-(int)(gameHeight/(2*zoom));
         g2.scale(zoom,zoom);
         g2.translate(-camx,-camy);
         for(int i=0;i<rows;i++){
@@ -167,8 +187,60 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
             a.paint(g2);
         }
         p.paint(g2);
+        g2.dispose();
+        drawHUD(hud);
+        hud.dispose();
 
     }
+
+    public void drawHUD(Graphics2D g) {
+        int x = getWidth() - 250;
+        g.setColor(Color.BLACK);
+        g.fillRect(x, 0, 300, getHeight());
+        g.setColor(Color.BLUE);
+        g.setFont(retroFont.deriveFont(17f));
+        g.drawString("GAUNTLET", x+30, 45);
+
+
+        g.setColor(Color.GRAY);
+        g.setFont(retroFont.deriveFont(20f));
+        g.drawString("LEVEL", x-20, 105);
+        g.drawString("" + level, x+190, 105);
+
+
+        g.setColor(Color.GREEN);
+        g.setFont(retroFont.deriveFont(15f));
+        g.drawString("DR. DOOM", x+55, 175);
+
+        g.setFont(retroFont.deriveFont(10f));
+        g.drawString("SCORE", x+20, 200);
+        g.drawString("HEALTH", x+155, 200);
+
+        g.setFont(retroFont.deriveFont(12f));
+        g.drawString("" + score, x+60, 220);
+        g.drawString("" + p.getHealth(), x+170, 220);
+
+        g.setColor(Color.RED);
+        g.setFont(retroFont.deriveFont(12f));
+        g.drawString("ENEMIES", x+65, 330);
+//
+//        g.setColor(Color.WHITE);
+//        g.drawString("" + enemies.size(), x+130, 370);
+//
+//        // CONTROLS
+//        g.setColor(Color.YELLOW);
+//        g.drawString("CONTROLS", x+40, 450);
+//
+//        g.setColor(Color.WHITE);
+//        g.setFont(retroFont.deriveFont(9f));
+//
+//        g.drawString("UP - MOVE", x+20, 490);
+//        g.drawString("DOWN - MOVE", x+20, 520);
+//        g.drawString("LEFT - MOVE", x+20, 550);
+//        g.drawString("RIGHT - MOVE", x+155, 490);
+//        g.drawString("SPACE - SHOOT", x+155, 520);
+    }
+
     public void keyPressed(KeyEvent e){
         if(e.getKeyCode()==KeyEvent.VK_UP){
             dir[0]=true;
