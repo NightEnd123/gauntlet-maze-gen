@@ -6,10 +6,12 @@ import javax.swing.*;
 public class level_generation extends JPanel implements Runnable, KeyListener {
     int[][] arr;
     ArrayList<Brick> walls;
+    ArrayList<Shot> shots;
+    int cd=0;
     mazegen gen;
     Player p;
     Brick exit;
-    boolean[] dir=new boolean[4];
+    boolean[] dir=new boolean[5];
     int tile=25; // num of pixels(trying out 25, aishik we can change it later)
     int rows=23; // screen is 800x600 so 600/25 -1 so its odd bc algo needs odd sizes
     int cols=31; // 800/25 -1
@@ -26,6 +28,7 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
     public void buildLevel(){
         arr=gen.generate();
         walls=new ArrayList<>();
+        shots=new ArrayList<>();
         for(int i=0;i<rows;i++){
             for (int j = 0; j < cols; j++) {
                 if(arr[i][j]==1){
@@ -38,6 +41,7 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
 
     }
     public void paint( Graphics window ){
+        p.moving=false;
         if(dir[0]){
             p.moveUp(walls);
         }if(dir[1]){
@@ -51,6 +55,39 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
         }
         if(p.intersects(exit)){
             buildLevel();
+        }
+        if(cd>0){
+            cd--;
+        }
+        if(dir[4] && cd==0){
+            int xs=0;
+            int ys=0;
+            if(p.direction.equals("right")){
+                xs=5;
+            }
+            if(p.direction.equals("left")){
+                xs=-5;
+            }
+            if(p.direction.equals("up")){
+                ys=-5;
+            }
+            if(p.direction.equals("down")){
+                ys=5;
+            }
+            int x=p.getX()+5;
+            int y=p.getY()+5;
+            shots.add(new Shot(x,y,10,10,xs,ys));
+            cd=10;
+        }
+        for(int i=shots.size()-1;i>=0;i--){
+            Shot s=shots.get(i);
+            s.move();
+            for(Brick b: walls){
+                if(s.intersects(b)){
+                    shots.remove(i);
+                    break;
+                }
+            }
         }
         window.setColor(Color.WHITE);
         window.fillRect( 0,0, 800, 600);
@@ -72,6 +109,9 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
                 }
             }
         }
+        for(Shot a:shots){
+            a.paint(window);
+        }
         p.paint(window);
 
     }
@@ -87,6 +127,9 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
         }
         if(e.getKeyCode()==KeyEvent.VK_RIGHT){
             dir[3]=true;
+        }
+        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+            dir[4]=true;
         }
     }
     public void keyTyped(KeyEvent e)
@@ -106,6 +149,9 @@ public class level_generation extends JPanel implements Runnable, KeyListener {
         }
         if(e.getKeyCode()==KeyEvent.VK_RIGHT){
             dir[3]=false;
+        }
+        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+            dir[4]=false;
         }
     }
 
